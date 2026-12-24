@@ -2,9 +2,13 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import type { PortfolioContent } from '../data/portfolio';
+import { structuredData } from '../data/structured-data';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
+import '@fontsource/sofia-sans-extra-condensed/800.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/global.css';
 
 interface Props {
@@ -14,6 +18,8 @@ interface Props {
 const { content } = Astro.props;
 const canonical = new URL(content.path, Astro.site);
 const alternate = new URL(content.alternatePath, Astro.site);
+// Escaping "<" keeps the data from closing its script tag.
+const jsonLd = JSON.stringify(structuredData(content, Astro.site!)).replaceAll('<', '\\u003c');
 const socialImage = new URL('/og.png', Astro.site);
 ---
 
@@ -43,6 +49,8 @@ const socialImage = new URL('/og.png', Astro.site);
     <meta name="twitter:image" content={socialImage} />
     <meta name="generator" content={Astro.generator} />
     <title>{content.meta.title}</title>
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
     <script is:inline>
       (() => {
         const stored = localStorage.getItem('portfolio-theme');

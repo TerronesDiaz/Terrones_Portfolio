@@ -1,0 +1,52 @@
+---
+import type { PortfolioContent } from '../data/portfolio';
+
+interface Props {
+  ticket: PortfolioContent['hero']['ticket'];
+}
+
+const { ticket } = Astro.props;
+
+// Bar and space widths of "terrones.dev" in Code 128 B; scanners read it.
+const BARCODE = '2112141241121122141212411212411341112411121122141142121222311412211122144112123131212331112';
+let x = 0;
+const bars = [...BARCODE].flatMap((width, index) => {
+  const bar = { x, width: Number(width) };
+  x += bar.width;
+  return index % 2 === 0 ? [bar] : [];
+});
+---
+
+<aside class="ticket" aria-label={ticket.label}>
+  <div class="ticket-slot" aria-hidden="true"></div>
+  <div class="ticket-feed">
+    <div class="ticket-paper">
+      <img
+        class="ticket-portrait"
+        src="/media/img/Francisco_Terrones_Ticket.png"
+        alt={ticket.portraitAlt}
+        width="232"
+        height="272"
+      />
+      {ticket.groups.map((group) => (
+        <div class="ticket-group">
+          <p class="ticket-group-name">{group.name}</p>
+          <p class="ticket-group-detail">{group.detail}</p>
+          <dl>
+            {group.items.map((item) => (
+              <div>
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+      <p class="ticket-status">{ticket.status}</p>
+      <svg class="ticket-barcode" viewBox={`0 0 ${x} 30`} preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">
+        {bars.map((bar) => <rect x={bar.x} width={bar.width} height="30" />)}
+      </svg>
+      <p class="ticket-code">terrones.dev</p>
+    </div>
+  </div>
+</aside>
