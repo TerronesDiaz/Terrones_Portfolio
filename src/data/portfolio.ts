@@ -84,9 +84,10 @@ export const portfolioContent = {
         period: 'Julio 2024 - Hoy',
         current: true,
         bullets: [
-          'Diseño e implementación de un punto de venta integral conectado con SAP Business One para ofertas, pedidos, ventas y facturación.',
-          'Desarrollo de un portal interno que acompaña el flujo desde la venta y programación de documentos hasta la logística de embarque y los reportes administrativos.',
-          'Optimización de consultas SQL y reestructuración de procesos para reducir cuellos de botella y mejorar el rendimiento del sistema.',
+          'Punto de venta multisucursal: inicié el proyecto en marzo de 2025 y sigo contribuyendo en él. Opera en 5 sucursales y procesa más de 1,700 ventas por día hábil (más de 38,000 en un mes), con respuesta en menos de 1 segundo al registrar y cobrar en 9 de cada 10 casos.',
+          'El punto de venta se integra con SAP Business One, cuenta con facturación electrónica CFDI y está desarrollado con TypeScript, Node.js, .NET y SQL Server.',
+          'Plataforma de acceso único (SSO): creé el portal que da un solo acceso a 27 módulos internos a más de 460 usuarios en 5 sucursales, y participé en la creación de esos módulos junto con otros desarrolladores.',
+          'Más de 10 sistemas usan el mismo servicio de identidad y permisos, sin programar un login por desarrollo.',
         ],
       },
       {
@@ -158,9 +159,9 @@ export const portfolioContent = {
       ],
       imageAlt: 'Francisco Terrones trabajando en una solución de software',
       educationLabel: 'Formación',
-      education: 'Ingeniería de Software · Universidad de Colima · 2019 - 2023',
+      education: 'Maestría en Tecnologías de Internet (en curso) e Ingeniería de Software (2019 - 2023) · Universidad de Colima',
       skillsLabel: 'Especialidades',
-      skills: ['JavaScript', 'C# / .NET', 'Svelte', 'SQL', 'SAP Business One', 'Frontend y backend'],
+      skills: ['C# / .NET', 'SQL Server', 'TypeScript', 'Node.js', 'React', 'Svelte', 'SAP Business One', 'Frontend y backend'],
     },
     contact: {
       eyebrow: 'Contacto',
@@ -231,9 +232,10 @@ export const portfolioContent = {
         period: 'July 2024 - Present',
         current: true,
         bullets: [
-          'Designed and implemented an end-to-end point-of-sale system connected to SAP Business One for quotations, orders, sales and invoicing.',
-          'Built an internal portal covering sales, document scheduling, shipping logistics and administrative reporting workflows.',
-          'Optimized SQL queries and restructured processes to reduce bottlenecks and improve overall system performance.',
+          'Multi-branch point of sale: started the project in March 2025 and continue to contribute to it. It runs in 5 branches and processes over 1,700 sales per business day (over 38,000 in a month), responding in under 1 second when ringing up and taking payment in 9 out of 10 cases.',
+          'The point of sale integrates with SAP Business One, supports CFDI electronic invoicing (Mexico) and is built with TypeScript, Node.js, .NET and SQL Server.',
+          'Single sign-on (SSO) platform: created the portal that gives over 460 users in 5 branches one login for 27 internal modules, and contributed to building those modules alongside other developers.',
+          'More than 10 systems share the same identity and permissions service, with no need to build a login for each one.',
         ],
       },
       {
@@ -305,9 +307,9 @@ export const portfolioContent = {
       ],
       imageAlt: 'Francisco Terrones working on a software solution',
       educationLabel: 'Education',
-      education: 'B.S. in Software Engineering · University of Colima · 2019 - 2023',
+      education: 'Master’s in Internet Technologies (in progress) and B.S. in Software Engineering (2019 - 2023) · University of Colima',
       skillsLabel: 'Core skills',
-      skills: ['JavaScript', 'C# / .NET', 'Svelte', 'SQL', 'SAP Business One', 'Frontend and backend'],
+      skills: ['C# / .NET', 'SQL Server', 'TypeScript', 'Node.js', 'React', 'Svelte', 'SAP Business One', 'Frontend and backend'],
     },
     contact: {
       eyebrow: 'Contact',
