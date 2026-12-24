@@ -121,6 +121,14 @@ export const portfolioContent = {
     },
     projects: [
       {
+        title: 'Punto de venta multisucursal',
+        description:
+          'Ventas, cotizaciones, surtido y cobro para una ferretera con 5 sucursales, integrado con SAP Business One y factura electrónica. Procesa más de 1,700 ventas por día hábil.',
+        image: '/media/img/PosMultisucursal.webp',
+        imageAlt: 'Pantalla de ventas del punto de venta multisucursal con datos de ejemplo',
+        tags: ['SAP Business One', 'TypeScript', '.NET'],
+      },
+      {
         title: 'Terrones POS',
         description:
           'Punto de venta pensado para tiendas de abarrotes: ventas, inventario y operación diaria. Hoy registra cerca de 170 ventas diarias en promedio en dos sucursales.',
@@ -266,6 +274,14 @@ export const portfolioContent = {
         'A selection of business platforms, web experiences and integrations developed around clear outcomes.',
     },
     projects: [
+      {
+        title: 'Multi-branch point of sale',
+        description:
+          'Sales, quotes, order picking and checkout for a hardware retailer with 5 branches, integrated with SAP Business One and electronic invoicing. It processes over 1,700 sales per business day.',
+        image: '/media/img/PosMultisucursal.webp',
+        imageAlt: 'Multi-branch point of sale screen with sample data',
+        tags: ['SAP Business One', 'TypeScript', '.NET'],
+      },
       {
         title: 'Terrones POS',
         description:
