@@ -101,7 +101,12 @@ CVS = {
             {
                 "name": "Terrones POS",
                 "url": None,
-                "text": "Punto de venta para tiendas de autoservicio: ventas, inventario y operación diaria. PHP, con una nueva versión en Rust en desarrollo.",
+                "text": "Punto de venta para tiendas de abarrotes, con cerca de 170 ventas diarias en promedio en dos sucursales. PHP, con una nueva versión en Rust en desarrollo.",
+            },
+            {
+                "name": "Budget Agent",
+                "url": None,
+                "text": "App de finanzas personales para web y Android con asistente de IA. Flutter y .NET.",
             },
         ],
         "abilities_title": "Habilidades",
@@ -177,7 +182,12 @@ CVS = {
             {
                 "name": "Terrones POS",
                 "url": None,
-                "text": "Point of sale for self-service stores: sales, inventory and daily operations. PHP, with a new Rust version in development.",
+                "text": "Point of sale for grocery stores, with around 170 sales a day on average across two branches. PHP, with a new Rust version in development.",
+            },
+            {
+                "name": "Budget Agent",
+                "url": None,
+                "text": "Personal finance app for web and Android with an AI assistant. Flutter and .NET.",
             },
         ],
         "abilities_title": "Skills",
