@@ -5,7 +5,7 @@ export interface ExperienceEntry {
   company: string;
   location: string;
   period: string;
-  current?: boolean;
+  facts?: { label: string; value: string }[];
   bullets: string[];
 }
 
@@ -17,6 +17,11 @@ export interface ProjectEntry {
   /** Omit for private projects: the card then shows no link. */
   href?: string;
   linkLabel?: string;
+  /** How things worked before it. */
+  problem?: string;
+  /** What I did in it. */
+  role?: string;
+  facts?: { label: string; value: string }[];
   tags: string[];
 }
 
@@ -44,8 +49,8 @@ export const portfolioContent = {
       close: 'Cerrar menú',
       links: [
         { href: '#inicio', label: 'Inicio' },
-        { href: '#experiencia', label: 'Experiencia' },
         { href: '#proyectos', label: 'Proyectos' },
+        { href: '#experiencia', label: 'Experiencia' },
         { href: '#sobre-mi', label: 'Sobre mí' },
         { href: '#contacto', label: 'Contacto' },
       ],
@@ -55,27 +60,44 @@ export const portfolioContent = {
       languageShort: 'EN',
     },
     hero: {
-      eyebrow: 'Ingeniería de software aplicada al negocio',
-      title: 'Convierto procesos complejos en',
-      highlight: 'soluciones que sí funcionan.',
+      firstName: 'Francisco',
+      lastName: 'Terrones',
+      role: 'Ingeniero de software en Colima, México',
       description:
-        'Diseño productos a medida e integraciones con SAP Business One para mejorar ventas, operación, logística y toma de decisiones.',
-      availability: 'Disponible para nuevos retos',
-      primaryCta: 'Hablemos de tu proyecto',
-      secondaryCta: 'Descargar CV en español',
-      imageAlt: 'Retrato profesional de Francisco Javier Terrones Díaz',
-      specialties: ['SAP Business One', 'POS y operaciones', '.NET · Svelte · SQL'],
-      proof: [
-        { value: '2024 - Hoy', label: 'Surtidora Ferretera' },
-        { value: '2022 - Hoy', label: 'Desarrollo independiente' },
-      ],
+        'Desarrollo puntos de venta, integraciones con SAP Business One y herramientas internas que la gente usa todos los días en su trabajo.',
+      stack: 'C# / .NET, TypeScript, Node.js, React, Svelte y SQL Server',
+      cvCta: 'Descargar CV',
+      contactCta: 'Contactarme',
+      ticket: {
+        label: 'Resumen de resultados en forma de ticket',
+        portraitAlt: 'Retrato de Francisco Terrones impreso en papel térmico',
+        groups: [
+          {
+            name: 'Surtidora de Ferretería SFM',
+            detail: 'Julio 2024 - Hoy',
+            items: [
+              { label: 'Ventas por día hábil', value: '+1,700' },
+              { label: 'Sucursales', value: '5' },
+              { label: 'Usuarios del portal único', value: '+460' },
+              { label: 'Módulos en el portal', value: '27' },
+            ],
+          },
+          {
+            name: 'Terrones POS',
+            detail: 'Producto propio para abarrotes',
+            items: [
+              { label: 'Ventas diarias, promedio', value: '~170' },
+              { label: 'Sucursales', value: '2' },
+            ],
+          },
+        ],
+        status: 'Disponible para nuevos retos',
+      },
     },
     experienceSection: {
-      eyebrow: 'Trayectoria',
-      title: 'Experiencia que conecta software y operación',
+      title: 'Experiencia',
       description:
         'Trabajo cerca de las personas que usan el sistema para convertir necesidades reales en herramientas claras, rápidas y sostenibles.',
-      currentLabel: 'Actual',
     },
     experiences: [
       {
@@ -83,12 +105,15 @@ export const portfolioContent = {
         company: 'Surtidora de Ferretería y Materiales SFM',
         location: 'Colima, México',
         period: 'Julio 2024 - Hoy',
-        current: true,
+        facts: [
+          { label: 'Usuarios del portal único', value: '+460' },
+          { label: 'Módulos internos', value: '27' },
+          { label: 'Sistemas con el mismo acceso', value: '+10' },
+        ],
         bullets: [
-          'Punto de venta multisucursal: inicié el proyecto en marzo de 2025 y sigo contribuyendo en él. Opera en 5 sucursales y procesa más de 1,700 ventas por día hábil (más de 38,000 en un mes), con respuesta en menos de 1 segundo al registrar y cobrar en 9 de cada 10 casos.',
-          'El punto de venta se integra con SAP Business One, cuenta con facturación electrónica CFDI y está desarrollado con TypeScript, Node.js, .NET y SQL Server.',
-          'Plataforma de acceso único (SSO): creé el portal que da un solo acceso a 27 módulos internos a más de 460 usuarios en 5 sucursales, y participé en la creación de esos módulos junto con otros desarrolladores.',
-          'Más de 10 sistemas usan el mismo servicio de identidad y permisos, sin programar un login por desarrollo.',
+          'Creé el portal de acceso único (SSO) y participé en la creación de sus módulos junto con otros desarrolladores.',
+          'Inicié el punto de venta multisucursal, integrado con SAP Business One, y sigo contribuyendo en él.',
+          'Implementé despliegues sin interrupción, con reversión a la versión anterior.',
         ],
       },
       {
@@ -96,10 +121,9 @@ export const portfolioContent = {
         company: 'Proyectos para pequeñas y medianas empresas',
         location: 'México',
         period: '2022 - Hoy',
-        current: true,
         bullets: [
-          'Creación de aplicaciones web, móviles y de escritorio enfocadas en resolver necesidades operativas concretas.',
-          'Diseño de soluciones escalables con énfasis en facilidad de uso, automatización y mantenimiento.',
+          'Creo aplicaciones web, móviles y de escritorio para necesidades operativas concretas.',
+          'También desarrollo productos propios, como Terrones POS, OpenBus y Budget Agent.',
         ],
       },
       {
@@ -108,35 +132,45 @@ export const portfolioContent = {
         location: 'Manzanillo, México',
         period: 'Enero 2023 - Diciembre 2023',
         bullets: [
-          'Desarrollo de formularios dinámicos para la captura estructurada de información operativa crítica del puerto.',
-          'Creación de reportes a medida para identificar y analizar problemas de seguridad y apoyar la mejora de protocolos.',
+          'Desarrollé formularios dinámicos para capturar información operativa del puerto.',
+          'Creé reportes a medida para analizar problemas de seguridad y mejorar protocolos.',
         ],
       },
     ] satisfies ExperienceEntry[],
     projectsSection: {
-      eyebrow: 'Trabajo seleccionado',
-      title: 'Productos construidos para resolver',
+      title: 'Proyectos',
       description:
         'Una muestra de plataformas empresariales, experiencias web e integraciones desarrolladas con objetivos concretos.',
     },
     projects: [
       {
         title: 'Punto de venta multisucursal',
+        problem: 'Antes se atendía el mostrador directamente en SAP Business One, el ERP de la empresa, sin un punto de venta. Vender así era lento, costoso y difícil.',
         description:
-          'Ventas, cotizaciones, surtido y cobro para una ferretera con 5 sucursales, integrado con SAP Business One y factura electrónica. Procesa más de 1,700 ventas por día hábil.',
-        image: '/media/img/PosMultisucursal.webp',
+          'Ahora la ferretera vende solo en su punto de venta, que cubre cotizaciones, surtido y cobro, integrado con SAP Business One y factura electrónica CFDI.',
+        image: '/media/img/PosMultisucursalDemo.webp',
         imageAlt: 'Pantalla de ventas del punto de venta multisucursal con datos de ejemplo',
-        tags: ['SAP Business One', 'TypeScript', '.NET'],
+        role: 'Inicié el proyecto en marzo de 2025 y sigo contribuyendo en él.',
+        facts: [
+          { label: 'Ventas por día hábil', value: '+1,700' },
+          { label: 'Ventas en un mes', value: '+38,000' },
+          { label: 'Sucursales', value: '5' },
+          { label: 'Respuesta en 9 de cada 10 casos', value: '< 1 s' },
+        ],
+        tags: ['TypeScript', 'Node.js', '.NET', 'SQL Server', 'SAP Business One'],
       },
       {
         title: 'Terrones POS',
+        problem: 'Muchas tiendas de abarrotes todavía llevan sus ventas a mano, en comandas o en Excel.',
         description:
-          'Punto de venta pensado para tiendas de abarrotes: ventas, inventario y operación diaria. Hoy registra cerca de 170 ventas diarias en promedio en dos sucursales.',
+          'Terrones POS reúne ventas, inventario y operación diaria en un solo sistema.',
         image: '/media/img/TerronesPOS.webp',
         imageAlt: 'Interfaz del sistema de punto de venta Terrones POS',
-        href: 'https://acortar.link/2G2rsJ',
-        linkLabel: 'Ver demostración',
-        tags: ['PWA', 'Operaciones', 'Inventario'],
+        facts: [
+          { label: 'Ventas diarias, promedio', value: '~170' },
+          { label: 'Sucursales', value: '2' },
+        ],
+        tags: ['PHP', 'Rust (nueva versión, en desarrollo)'],
       },
       {
         title: 'OpenBus',
@@ -146,38 +180,36 @@ export const portfolioContent = {
         imageAlt: 'Mapa de OpenBus con una ruta de Colima y la ubicación de sus camiones en vivo',
         href: 'https://openbus.pages.dev',
         linkLabel: 'Abrir OpenBus',
-        tags: ['PWA', 'React', 'Mapas'],
+        tags: ['React', 'Vite', 'Leaflet', 'PWA'],
       },
       {
         title: 'Budget Agent',
         description:
           'App de finanzas personales para web y Android: cuentas, presupuestos y pagos próximos, con un asistente de IA que registra movimientos al conversar.',
         image: '/media/img/BudgetAgent.webp',
-        imageAlt: 'Budget Agent en escritorio y móvil con datos de ejemplo: saldo, pagos próximos y movimientos',
+        imageAlt: 'Budget Agent con datos de ejemplo: resumen de cuentas en escritorio y chat con el asistente de IA en el celular',
         tags: ['Flutter', '.NET', 'IA'],
       },
     ] satisfies ProjectEntry[],
     about: {
-      eyebrow: 'Sobre mí',
-      title: 'Tecnología con contexto humano',
+      title: 'Sobre mí',
       paragraphs: [
-        'Soy Francisco Javier Terrones Díaz, ingeniero de software de Colima. Me especializo en entender cómo trabaja una organización y traducir ese conocimiento en productos digitales confiables.',
-        'He desarrollado soluciones web, móviles y de escritorio, integraciones empresariales y herramientas para operación diaria. Me interesa especialmente simplificar procesos, mejorar el rendimiento y dejar sistemas fáciles de mantener.',
+        'Me especializo en entender cómo trabaja una organización y convertir ese conocimiento en sistemas confiables.',
+        'He desarrollado soluciones web, móviles y de escritorio, integraciones empresariales y herramientas para la operación diaria. Me interesa simplificar procesos, mejorar el rendimiento y dejar sistemas fáciles de mantener.',
       ],
-      imageAlt: 'Francisco Terrones trabajando en una solución de software',
+      imageAlt: 'Francisco Terrones sonriendo en un parque',
       educationLabel: 'Formación',
-      education: 'Maestría en Tecnologías de Internet (en curso) e Ingeniería de Software (2019 - 2023) · Universidad de Colima',
-      skillsLabel: 'Especialidades',
-      skills: ['C# / .NET', 'SQL Server', 'TypeScript', 'Node.js', 'React', 'Svelte', 'SAP Business One', 'Frontend y backend'],
+      education: [
+        { degree: 'Maestría en Tecnologías de Internet', school: 'Universidad de Colima', period: 'En curso' },
+        { degree: 'Ingeniería de Software', school: 'Universidad de Colima', period: '2019 - 2023' },
+      ],
+      skillsLabel: 'Tecnologías',
+      skills: ['C# / .NET', 'SQL Server', 'TypeScript', 'Node.js', 'React', 'Svelte', 'SAP Business One'],
     },
     contact: {
-      eyebrow: 'Contacto',
-      title: '¿Tienes un proceso que el software podría mejorar?',
-      description:
-        'Cuéntame qué necesitas resolver. Podemos convertirlo en una herramienta útil, medible y preparada para crecer.',
-      emailLabel: 'Enviar correo',
-      linkedinLabel: 'Conectar en LinkedIn',
-      whatsappLabel: 'Escribir por WhatsApp',
+      title: 'Contacto',
+      description: '¿Buscas un ingeniero de software para tu equipo? Escríbeme y platicamos.',
+      emailLabel: 'Correo',
     },
     footer: 'Diseñado y desarrollado en Colima, México.',
     shared,
@@ -198,8 +230,8 @@ export const portfolioContent = {
       close: 'Close menu',
       links: [
         { href: '#home', label: 'Home' },
-        { href: '#experience', label: 'Experience' },
         { href: '#projects', label: 'Projects' },
+        { href: '#experience', label: 'Experience' },
         { href: '#about', label: 'About' },
         { href: '#contact', label: 'Contact' },
       ],
@@ -209,27 +241,44 @@ export const portfolioContent = {
       languageShort: 'ES',
     },
     hero: {
-      eyebrow: 'Software engineering grounded in business',
-      title: 'I turn complex processes into',
-      highlight: 'solutions that work.',
+      firstName: 'Francisco',
+      lastName: 'Terrones',
+      role: 'Software engineer in Colima, Mexico',
       description:
-        'I design custom products and SAP Business One integrations that improve sales, operations, logistics and decision-making.',
-      availability: 'Open to new opportunities',
-      primaryCta: 'Let’s discuss your project',
-      secondaryCta: 'Download English résumé',
-      imageAlt: 'Professional portrait of Francisco Javier Terrones Díaz',
-      specialties: ['SAP Business One', 'POS and operations', '.NET · Svelte · SQL'],
-      proof: [
-        { value: '2024 - Present', label: 'Surtidora Ferretera' },
-        { value: '2022 - Present', label: 'Independent development' },
-      ],
+        'I build points of sale, SAP Business One integrations and internal tools that people rely on every day at work.',
+      stack: 'C# / .NET, TypeScript, Node.js, React, Svelte and SQL Server',
+      cvCta: 'Download résumé',
+      contactCta: 'Contact me',
+      ticket: {
+        label: 'Summary of results as a sales receipt',
+        portraitAlt: 'Portrait of Francisco Terrones printed on thermal paper',
+        groups: [
+          {
+            name: 'Surtidora de Ferretería SFM',
+            detail: 'July 2024 - Present',
+            items: [
+              { label: 'Sales per business day', value: '1,700+' },
+              { label: 'Branches', value: '5' },
+              { label: 'Single sign-on users', value: '460+' },
+              { label: 'Modules in the portal', value: '27' },
+            ],
+          },
+          {
+            name: 'Terrones POS',
+            detail: 'My own product for grocery stores',
+            items: [
+              { label: 'Daily sales, average', value: '~170' },
+              { label: 'Branches', value: '2' },
+            ],
+          },
+        ],
+        status: 'Open to new opportunities',
+      },
     },
     experienceSection: {
-      eyebrow: 'Career',
-      title: 'Experience connecting software and operations',
+      title: 'Experience',
       description:
         'I work closely with the people using each system to turn real needs into clear, fast and sustainable tools.',
-      currentLabel: 'Current',
     },
     experiences: [
       {
@@ -237,12 +286,15 @@ export const portfolioContent = {
         company: 'Surtidora de Ferretería y Materiales SFM',
         location: 'Colima, Mexico',
         period: 'July 2024 - Present',
-        current: true,
+        facts: [
+          { label: 'Single sign-on users', value: '460+' },
+          { label: 'Internal modules', value: '27' },
+          { label: 'Systems sharing one login', value: '10+' },
+        ],
         bullets: [
-          'Multi-branch point of sale: started the project in March 2025 and continue to contribute to it. It runs in 5 branches and processes over 1,700 sales per business day (over 38,000 in a month), responding in under 1 second when ringing up and taking payment in 9 out of 10 cases.',
-          'The point of sale integrates with SAP Business One, supports CFDI electronic invoicing (Mexico) and is built with TypeScript, Node.js, .NET and SQL Server.',
-          'Single sign-on (SSO) platform: created the portal that gives over 460 users in 5 branches one login for 27 internal modules, and contributed to building those modules alongside other developers.',
-          'More than 10 systems share the same identity and permissions service, with no need to build a login for each one.',
+          'Created the single sign-on (SSO) portal and contributed to building its modules alongside other developers.',
+          'Started the multi-branch point of sale, integrated with SAP Business One, and continue to contribute to it.',
+          'Implemented zero-downtime deployments with rollback to the previous version.',
         ],
       },
       {
@@ -250,10 +302,9 @@ export const portfolioContent = {
         company: 'Projects for small and medium-sized businesses',
         location: 'Mexico',
         period: '2022 - Present',
-        current: true,
         bullets: [
-          'Built web, mobile and desktop applications focused on concrete operational needs.',
-          'Designed maintainable solutions centered on usability, automation and sustainable growth.',
+          'I build web, mobile and desktop applications for concrete operational needs.',
+          'I also develop my own products, such as Terrones POS, OpenBus and Budget Agent.',
         ],
       },
       {
@@ -262,35 +313,45 @@ export const portfolioContent = {
         location: 'Manzanillo, Mexico',
         period: 'January 2023 - December 2023',
         bullets: [
-          'Developed dynamic forms for structured collection of critical port operations information.',
-          'Created custom reports to identify and analyze security issues and support protocol improvements.',
+          'Developed dynamic forms to collect port operations data.',
+          'Created custom reports to analyze security issues and improve protocols.',
         ],
       },
     ] satisfies ExperienceEntry[],
     projectsSection: {
-      eyebrow: 'Selected work',
-      title: 'Products built to solve',
+      title: 'Projects',
       description:
         'A selection of business platforms, web experiences and integrations developed around clear outcomes.',
     },
     projects: [
       {
         title: 'Multi-branch point of sale',
+        problem: 'Counter sales used to be entered directly in SAP Business One, the company’s ERP, with no point of sale. Selling that way was slow, costly and difficult.',
         description:
-          'Sales, quotes, order picking and checkout for a hardware retailer with 5 branches, integrated with SAP Business One and electronic invoicing. It processes over 1,700 sales per business day.',
-        image: '/media/img/PosMultisucursal.webp',
+          'The hardware retailer now sells only through its point of sale, which covers quotes, order picking and checkout, integrated with SAP Business One and CFDI electronic invoicing (Mexico).',
+        image: '/media/img/PosMultisucursalDemo.webp',
         imageAlt: 'Multi-branch point of sale screen with sample data',
-        tags: ['SAP Business One', 'TypeScript', '.NET'],
+        role: 'I started the project in March 2025 and continue to contribute to it.',
+        facts: [
+          { label: 'Sales per business day', value: '1,700+' },
+          { label: 'Sales in a month', value: '38,000+' },
+          { label: 'Branches', value: '5' },
+          { label: 'Response in 9 of 10 cases', value: '< 1 s' },
+        ],
+        tags: ['TypeScript', 'Node.js', '.NET', 'SQL Server', 'SAP Business One'],
       },
       {
         title: 'Terrones POS',
+        problem: 'Many small grocery stores still track their sales by hand, on paper slips or in Excel.',
         description:
-          'A point of sale built for grocery stores: sales, inventory and daily operations. It currently records around 170 sales a day on average across two branches.',
+          'Terrones POS brings sales, inventory and daily operations into a single system.',
         image: '/media/img/TerronesPOS.webp',
         imageAlt: 'Terrones POS point-of-sale interface',
-        href: 'https://acortar.link/2G2rsJ',
-        linkLabel: 'View demo',
-        tags: ['PWA', 'Operations', 'Inventory'],
+        facts: [
+          { label: 'Daily sales, average', value: '~170' },
+          { label: 'Branches', value: '2' },
+        ],
+        tags: ['PHP', 'Rust (new version, in development)'],
       },
       {
         title: 'OpenBus',
@@ -300,38 +361,36 @@ export const portfolioContent = {
         imageAlt: 'OpenBus map showing a route in Colima and the live location of its buses',
         href: 'https://openbus.pages.dev',
         linkLabel: 'Open OpenBus',
-        tags: ['PWA', 'React', 'Maps'],
+        tags: ['React', 'Vite', 'Leaflet', 'PWA'],
       },
       {
         title: 'Budget Agent',
         description:
           'A personal finance app for web and Android: accounts, budgets and upcoming payments, with an AI assistant that logs transactions as you chat.',
         image: '/media/img/BudgetAgent.webp',
-        imageAlt: 'Budget Agent on desktop and mobile with sample data: balance, upcoming payments and transactions',
+        imageAlt: 'Budget Agent with sample data: account summary on desktop and chat with the AI assistant on a phone',
         tags: ['Flutter', '.NET', 'AI'],
       },
     ] satisfies ProjectEntry[],
     about: {
-      eyebrow: 'About me',
-      title: 'Technology with human context',
+      title: 'About me',
       paragraphs: [
-        'I’m Francisco Javier Terrones Díaz, a software engineer from Colima, Mexico. I specialize in understanding how an organization works and translating that knowledge into reliable digital products.',
-        'I have built web, mobile and desktop solutions, business integrations and tools for daily operations. I care deeply about simplifying processes, improving performance and leaving systems that are easy to maintain.',
+        'I specialize in understanding how an organization works and turning that knowledge into reliable systems.',
+        'I have built web, mobile and desktop solutions, business integrations and tools for daily operations. I care about simplifying processes, improving performance and leaving systems that are easy to maintain.',
       ],
-      imageAlt: 'Francisco Terrones working on a software solution',
+      imageAlt: 'Francisco Terrones smiling in a park',
       educationLabel: 'Education',
-      education: 'Master’s in Internet Technologies (in progress) and B.S. in Software Engineering (2019 - 2023) · University of Colima',
-      skillsLabel: 'Core skills',
-      skills: ['C# / .NET', 'SQL Server', 'TypeScript', 'Node.js', 'React', 'Svelte', 'SAP Business One', 'Frontend and backend'],
+      education: [
+        { degree: 'Master’s in Internet Technologies', school: 'University of Colima', period: 'In progress' },
+        { degree: 'B.S. in Software Engineering', school: 'University of Colima', period: '2019 - 2023' },
+      ],
+      skillsLabel: 'Technologies',
+      skills: ['C# / .NET', 'SQL Server', 'TypeScript', 'Node.js', 'React', 'Svelte', 'SAP Business One'],
     },
     contact: {
-      eyebrow: 'Contact',
-      title: 'Is there a process your software could improve?',
-      description:
-        'Tell me what you need to solve. We can turn it into a useful, measurable tool that is ready to grow.',
-      emailLabel: 'Send an email',
-      linkedinLabel: 'Connect on LinkedIn',
-      whatsappLabel: 'Message me on WhatsApp',
+      title: 'Contact',
+      description: 'Looking for a software engineer for your team? Write to me and let’s talk.',
+      emailLabel: 'Email',
     },
     footer: 'Designed and built in Colima, Mexico.',
     shared,
