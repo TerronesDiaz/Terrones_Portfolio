@@ -130,6 +130,16 @@ export const portfolioContent = {
         tags: ['PWA', 'Operaciones', 'Inventario'],
       },
       {
+        title: 'OpenBus',
+        description:
+          'Mapa en vivo del transporte público de Colima y Villa de Álvarez, con minutos de llegada por parada y avisos cuando se acerca el camión.',
+        image: '/media/img/OpenBus.webp',
+        imageAlt: 'Mapa de OpenBus con una ruta de Colima y la ubicación de sus camiones en vivo',
+        href: 'https://openbus.pages.dev',
+        linkLabel: 'Abrir OpenBus',
+        tags: ['PWA', 'React', 'Mapas'],
+      },
+      {
         title: 'Portafolio profesional',
         description:
           'Sitio estático bilingüe creado con Astro, diseñado para cargar rápido y presentar experiencia y proyectos con claridad.',
@@ -276,6 +286,16 @@ export const portfolioContent = {
         href: 'https://acortar.link/2G2rsJ',
         linkLabel: 'View demo',
         tags: ['PWA', 'Operations', 'Inventory'],
+      },
+      {
+        title: 'OpenBus',
+        description:
+          'Live public transit map for Colima and Villa de Álvarez, Mexico, with arrival times per stop and alerts when the bus is approaching.',
+        image: '/media/img/OpenBus.webp',
+        imageAlt: 'OpenBus map showing a route in Colima and the live location of its buses',
+        href: 'https://openbus.pages.dev',
+        linkLabel: 'Open OpenBus',
+        tags: ['PWA', 'React', 'Maps'],
       },
       {
         title: 'Professional portfolio',
