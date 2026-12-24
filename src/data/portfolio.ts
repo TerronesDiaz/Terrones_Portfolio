@@ -14,8 +14,9 @@ export interface ProjectEntry {
   description: string;
   image: string;
   imageAlt: string;
-  href: string;
-  linkLabel: string;
+  /** Omit for private projects: the card then shows no link. */
+  href?: string;
+  linkLabel?: string;
   tags: string[];
 }
 
@@ -122,8 +123,8 @@ export const portfolioContent = {
       {
         title: 'Terrones POS',
         description:
-          'Sistema de punto de venta para pequeñas y medianas empresas, pensado para simplificar ventas, inventario y operación diaria.',
-        image: '/media/img/TerronesPWA.webp',
+          'Punto de venta pensado para tiendas de abarrotes: ventas, inventario y operación diaria. Hoy registra cerca de 170 ventas diarias en promedio en dos sucursales.',
+        image: '/media/img/TerronesPOS.webp',
         imageAlt: 'Interfaz del sistema de punto de venta Terrones POS',
         href: 'https://acortar.link/2G2rsJ',
         linkLabel: 'Ver demostración',
@@ -140,24 +141,12 @@ export const portfolioContent = {
         tags: ['PWA', 'React', 'Mapas'],
       },
       {
-        title: 'Portafolio profesional',
+        title: 'Budget Agent',
         description:
-          'Sitio estático bilingüe creado con Astro, diseñado para cargar rápido y presentar experiencia y proyectos con claridad.',
-        image: '/media/img/Portfolio.webp',
-        imageAlt: 'Vista previa del portafolio profesional de Francisco Terrones',
-        href: 'https://github.com/TerronesDiaz/Terrones_Portfolio',
-        linkLabel: 'Explorar el código',
-        tags: ['Astro', 'Tailwind CSS', 'Accesibilidad'],
-      },
-      {
-        title: 'Asistente con inteligencia artificial',
-        description:
-          'Experiencia conversacional para responder preguntas, resolver dudas y acercar información de forma clara y eficiente.',
-        image: '/media/img/ChatBot.webp',
-        imageAlt: 'Interfaz de un asistente conversacional con inteligencia artificial',
-        href: 'https://terronescolima.com',
-        linkLabel: 'Conocer la solución',
-        tags: ['IA', 'Automatización', 'Web'],
+          'App de finanzas personales para web y Android: cuentas, presupuestos y pagos próximos, con un asistente de IA que registra movimientos al conversar.',
+        image: '/media/img/BudgetAgent.webp',
+        imageAlt: 'Budget Agent en escritorio y móvil con datos de ejemplo: saldo, pagos próximos y movimientos',
+        tags: ['Flutter', '.NET', 'IA'],
       },
     ] satisfies ProjectEntry[],
     about: {
@@ -280,8 +269,8 @@ export const portfolioContent = {
       {
         title: 'Terrones POS',
         description:
-          'A point-of-sale system for small and medium-sized businesses, built to simplify sales, inventory and daily operations.',
-        image: '/media/img/TerronesPWA.webp',
+          'A point of sale built for grocery stores: sales, inventory and daily operations. It currently records around 170 sales a day on average across two branches.',
+        image: '/media/img/TerronesPOS.webp',
         imageAlt: 'Terrones POS point-of-sale interface',
         href: 'https://acortar.link/2G2rsJ',
         linkLabel: 'View demo',
@@ -298,24 +287,12 @@ export const portfolioContent = {
         tags: ['PWA', 'React', 'Maps'],
       },
       {
-        title: 'Professional portfolio',
+        title: 'Budget Agent',
         description:
-          'A bilingual static site built with Astro for fast loading and a clear presentation of experience and selected work.',
-        image: '/media/img/Portfolio.webp',
-        imageAlt: 'Preview of Francisco Terrones’s professional portfolio',
-        href: 'https://github.com/TerronesDiaz/Terrones_Portfolio',
-        linkLabel: 'Explore the code',
-        tags: ['Astro', 'Tailwind CSS', 'Accessibility'],
-      },
-      {
-        title: 'AI-powered assistant',
-        description:
-          'A conversational experience designed to answer questions, resolve doubts and make information easier to access.',
-        image: '/media/img/ChatBot.webp',
-        imageAlt: 'Artificial intelligence conversational assistant interface',
-        href: 'https://terronescolima.com',
-        linkLabel: 'View solution',
-        tags: ['AI', 'Automation', 'Web'],
+          'A personal finance app for web and Android: accounts, budgets and upcoming payments, with an AI assistant that logs transactions as you chat.',
+        image: '/media/img/BudgetAgent.webp',
+        imageAlt: 'Budget Agent on desktop and mobile with sample data: balance, upcoming payments and transactions',
+        tags: ['Flutter', '.NET', 'AI'],
       },
     ] satisfies ProjectEntry[],
     about: {
