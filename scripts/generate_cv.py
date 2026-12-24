@@ -3,11 +3,10 @@ from shutil import copyfile
 
 from pypdf import PdfReader
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.enums import TA_RIGHT
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.platypus import (
     HRFlowable,
     KeepTogether,
@@ -28,10 +27,13 @@ PUBLIC_DIR = ROOT / "public" / "cv"
 INK = colors.HexColor("#071426")
 BLUE = colors.HexColor("#1769E0")
 BLUE_DARK = colors.HexColor("#0F4FB4")
-BLUE_PALE = colors.HexColor("#EAF2FF")
 MUTED = colors.HexColor("#4F6077")
 LINE = colors.HexColor("#D8E1ED")
-WHITE = colors.white
+BODY = colors.HexColor("#26364B")
+
+MARGIN = 16 * mm
+CONTENT_WIDTH = A4[0] - 2 * MARGIN
+PERIOD_WIDTH = 55 * mm
 
 
 CVS = {
@@ -42,9 +44,9 @@ CVS = {
         "location": "Colima, México",
         "summary_title": "Perfil profesional",
         "summary": (
-            "Ingeniero de software enfocado en diseñar soluciones a medida que conectan procesos "
-            "operativos con tecnología. Experiencia en SAP Business One, puntos de venta, portales "
-            "internos, optimización SQL y desarrollo web de extremo a extremo."
+            "Ingeniero de software que desarrolla sistemas internos de uso diario: un punto de venta "
+            "con más de 1,700 ventas por día hábil y una plataforma de acceso para más de 460 usuarios. "
+            "Experiencia en .NET, TypeScript, SQL Server e integración con SAP Business One."
         ),
         "experience_title": "Experiencia",
         "experience": [
@@ -54,9 +56,14 @@ CVS = {
                 "place": "Colima, México",
                 "period": "Julio 2024 - Hoy",
                 "bullets": [
-                    "Diseñé e implementé un POS integral conectado con SAP Business One para ofertas, pedidos, ventas y facturación.",
-                    "Desarrollé un portal interno para venta, programación documental, logística de embarque y reportes administrativos.",
-                    "Optimicé consultas SQL y procesos críticos para reducir cuellos de botella y mejorar el rendimiento general.",
+                    "<b>Punto de venta multisucursal (marzo 2025 - hoy):</b> inicié el proyecto y sigo contribuyendo en él. Opera en 5 sucursales y procesa más de 1,700 ventas por día hábil (más de 38,000 en un mes).",
+                    "El sistema responde en menos de 1 segundo al registrar y cobrar en 9 de cada 10 casos.",
+                    "Se integra con SAP Business One, cuenta con facturación electrónica CFDI y está desarrollado con TypeScript, Node.js, .NET y SQL Server.",
+                    "<b>Plataforma de acceso único (SSO):</b> creé el portal que da un solo acceso a 27 módulos internos a más de 460 usuarios en 5 sucursales (ventas, almacén, embarques, RR. HH.).",
+                    "Participé en la creación de los módulos que aloja el portal, junto con otros desarrolladores.",
+                    "Eliminé la necesidad de programar un login por desarrollo: más de 10 sistemas usan el mismo servicio de identidad y permisos.",
+                    "Implementé despliegues sin interrupción con reversión a la versión anterior.",
+                    "Desarrollé la primera versión del portal web, con menú dinámico según los permisos de cada usuario.",
                 ],
             },
             {
@@ -80,9 +87,26 @@ CVS = {
             },
         ],
         "education_title": "Formación",
-        "education": "Ingeniería de Software<br/>Universidad de Colima<br/><font color='#4F6077'>2019 - 2023</font>",
+        "education": [
+            ("Maestría en Tecnologías de Internet", "Universidad de Colima", "En curso"),
+            ("Ingeniería de Software", "Universidad de Colima", "2019 - 2023"),
+        ],
+        "projects_title": "Proyectos",
+        "projects": [
+            {
+                "name": "OpenBus",
+                "url": "https://openbus.pages.dev",
+                "text": "Mapa en vivo del transporte público de Colima y Villa de Álvarez, con minutos de llegada por parada y avisos. PWA con React, Vite y Leaflet.",
+            },
+            {
+                "name": "Terrones POS",
+                "url": None,
+                "text": "Punto de venta para tiendas de autoservicio: ventas, inventario y operación diaria. PHP, con una nueva versión en Rust en desarrollo.",
+            },
+        ],
+        "abilities_title": "Habilidades",
         "skills_title": "Tecnologías",
-        "skills": ["JavaScript", "C# / .NET", "Svelte", "SQL", "SAP Business One", "Astro", "Tailwind CSS"],
+        "skills": ["C# / .NET 8", "SQL / SQL Server", "Entity Framework", "SAP Business One", "JavaScript / TypeScript", "Node.js", "React", "Next.js", "Svelte", "JWT", "WebSockets", "IIS", "PowerShell", "Astro", "Tailwind CSS"],
         "focus_title": "Especialidades",
         "focus": ["Integración de sistemas", "POS y operaciones", "Frontend y backend", "Optimización de procesos", "Reportes y automatización"],
         "strengths_title": "Fortalezas",
@@ -96,9 +120,9 @@ CVS = {
         "location": "Colima, Mexico",
         "summary_title": "Professional profile",
         "summary": (
-            "Software engineer focused on custom solutions that connect operational processes with "
-            "technology. Experienced in SAP Business One, point-of-sale systems, internal portals, "
-            "SQL optimization and end-to-end web development."
+            "Software engineer who develops internal systems used every day: a point of sale with over "
+            "1,700 sales per business day and an access platform for over 460 users. Experienced in "
+            ".NET, TypeScript, SQL Server and SAP Business One integration."
         ),
         "experience_title": "Experience",
         "experience": [
@@ -108,9 +132,14 @@ CVS = {
                 "place": "Colima, Mexico",
                 "period": "July 2024 - Present",
                 "bullets": [
-                    "Designed and implemented an end-to-end POS connected to SAP Business One for quotations, orders, sales and invoicing.",
-                    "Built an internal portal for sales, document scheduling, shipping logistics and administrative reporting.",
-                    "Optimized SQL queries and critical processes to reduce bottlenecks and improve overall performance.",
+                    "<b>Multi-branch point of sale (March 2025 - Present):</b> started the project and continue to contribute to it. It runs in 5 branches and processes over 1,700 sales per business day (over 38,000 in a month).",
+                    "The system responds in under 1 second when ringing up and taking payment in 9 out of 10 cases.",
+                    "It integrates with SAP Business One, supports CFDI electronic invoicing (Mexico) and is built with TypeScript, Node.js, .NET and SQL Server.",
+                    "<b>Single sign-on (SSO) platform:</b> created the portal that gives over 460 users in 5 branches one login for 27 internal modules (sales, warehouse, shipping, HR).",
+                    "Contributed to building the modules hosted in the portal, alongside other developers.",
+                    "Removed the need to build a login for each new system: more than 10 systems share the same identity and permissions service.",
+                    "Implemented zero-downtime deployments with rollback to the previous version.",
+                    "Developed the first version of the web portal, with a dynamic menu based on each user's permissions.",
                 ],
             },
             {
@@ -134,9 +163,26 @@ CVS = {
             },
         ],
         "education_title": "Education",
-        "education": "B.S. in Software Engineering<br/>University of Colima<br/><font color='#4F6077'>2019 - 2023</font>",
+        "education": [
+            ("Master's in Internet Technologies", "University of Colima", "In progress"),
+            ("B.S. in Software Engineering", "University of Colima", "2019 - 2023"),
+        ],
+        "projects_title": "Projects",
+        "projects": [
+            {
+                "name": "OpenBus",
+                "url": "https://openbus.pages.dev",
+                "text": "Live public transit map for Colima and Villa de Álvarez, Mexico, with arrival times per stop and alerts. PWA built with React, Vite and Leaflet.",
+            },
+            {
+                "name": "Terrones POS",
+                "url": None,
+                "text": "Point of sale for self-service stores: sales, inventory and daily operations. PHP, with a new Rust version in development.",
+            },
+        ],
+        "abilities_title": "Skills",
         "skills_title": "Technologies",
-        "skills": ["JavaScript", "C# / .NET", "Svelte", "SQL", "SAP Business One", "Astro", "Tailwind CSS"],
+        "skills": ["C# / .NET 8", "SQL / SQL Server", "Entity Framework", "SAP Business One", "JavaScript / TypeScript", "Node.js", "React", "Next.js", "Svelte", "JWT", "WebSockets", "IIS", "PowerShell", "Astro", "Tailwind CSS"],
         "focus_title": "Specialties",
         "focus": ["Systems integration", "POS and operations", "Frontend and backend", "Process optimization", "Reporting and automation"],
         "strengths_title": "Strengths",
@@ -147,151 +193,38 @@ CVS = {
 
 
 def styles():
-    base = getSampleStyleSheet()
+    def style(name, size, leading, color=INK, bold=False, **extra):
+        font = "Helvetica-Bold" if bold else "Helvetica"
+        return ParagraphStyle(name, fontName=font, fontSize=size, leading=leading, textColor=color, **extra)
+
     return {
-        "name": ParagraphStyle(
-            "Name",
-            parent=base["Normal"],
-            fontName="Helvetica-Bold",
-            fontSize=23,
-            leading=25,
-            textColor=INK,
-            spaceAfter=3,
-        ),
-        "role": ParagraphStyle(
-            "Role",
-            parent=base["Normal"],
-            fontName="Helvetica-Bold",
-            fontSize=10.5,
-            leading=13,
-            textColor=BLUE_DARK,
-            spaceAfter=7,
-        ),
-        "contact": ParagraphStyle(
-            "Contact",
-            parent=base["Normal"],
-            fontName="Helvetica",
-            fontSize=7.6,
-            leading=10,
-            textColor=MUTED,
-        ),
-        "section": ParagraphStyle(
-            "Section",
-            parent=base["Normal"],
-            fontName="Helvetica-Bold",
-            fontSize=8.5,
-            leading=10,
-            textColor=BLUE_DARK,
-            spaceBefore=4,
-            spaceAfter=5,
-            uppercase=True,
-        ),
-        "body": ParagraphStyle(
-            "Body",
-            parent=base["Normal"],
-            fontName="Helvetica",
-            fontSize=8.2,
-            leading=11,
-            textColor=MUTED,
-            alignment=TA_LEFT,
-        ),
-        "role_line": ParagraphStyle(
-            "RoleLine",
-            parent=base["Normal"],
-            fontName="Helvetica-Bold",
-            fontSize=9.2,
-            leading=11.4,
-            textColor=INK,
-            spaceAfter=1.5,
-        ),
-        "company": ParagraphStyle(
-            "Company",
-            parent=base["Normal"],
-            fontName="Helvetica",
-            fontSize=7.7,
-            leading=10,
-            textColor=BLUE_DARK,
-            spaceAfter=3,
-        ),
-        "period": ParagraphStyle(
-            "Period",
-            parent=base["Normal"],
-            fontName="Helvetica-Bold",
-            fontSize=7.4,
-            leading=9,
-            textColor=MUTED,
-        ),
-        "bullet": ParagraphStyle(
-            "Bullet",
-            parent=base["Normal"],
-            fontName="Helvetica",
-            fontSize=7.7,
-            leading=10.2,
-            textColor=MUTED,
-            leftIndent=0,
-        ),
-        "side": ParagraphStyle(
-            "Side",
-            parent=base["Normal"],
-            fontName="Helvetica",
-            fontSize=7.8,
-            leading=10.5,
-            textColor=INK,
-        ),
-        "footer": ParagraphStyle(
-            "Footer",
-            parent=base["Normal"],
-            fontName="Helvetica",
-            fontSize=7,
-            leading=8,
-            textColor=MUTED,
-        ),
+        "name": style("Name", 23, 27, bold=True),
+        "role": style("Role", 12, 16, BLUE_DARK, bold=True, spaceAfter=3),
+        "contact": style("Contact", 9.5, 13, MUTED),
+        "section": style("Section", 10.5, 13, BLUE_DARK, bold=True, spaceBefore=10),
+        "body": style("Body", 9.8, 13.6, BODY),
+        "item_title": style("ItemTitle", 10.5, 13.5, bold=True),
+        "period": style("Period", 9.5, 13.5, MUTED, bold=True, alignment=TA_RIGHT),
+        "company": style("Company", 9.5, 13, BLUE_DARK, spaceAfter=2),
     }
 
 
-def section_title(text, style):
-    table = Table([[Paragraph(text.upper(), style)]], colWidths=["100%"])
+def section(text, s):
+    return [
+        Paragraph(text.upper(), s["section"]),
+        HRFlowable(width="100%", thickness=0.7, color=LINE, spaceBefore=2, spaceAfter=5),
+    ]
+
+
+def title_row(title, period, s):
+    table = Table(
+        [[Paragraph(title, s["item_title"]), Paragraph(period, s["period"])]],
+        colWidths=[CONTENT_WIDTH - PERIOD_WIDTH, PERIOD_WIDTH],
+    )
     table.setStyle(
         TableStyle(
             [
-                ("LINEBELOW", (0, 0), (-1, -1), 0.7, LINE),
-                ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                ("TOPPADDING", (0, 0), (-1, -1), 2),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-            ]
-        )
-    )
-    return table
-
-
-def bullet_list(items, style, left=9):
-    return ListFlowable(
-        [ListItem(Paragraph(item, style), leftIndent=0) for item in items],
-        bulletType="bullet",
-        start="circle",
-        leftIndent=left,
-        bulletFontName="Helvetica",
-        bulletFontSize=4.5,
-        bulletColor=BLUE,
-        spaceAfter=2,
-    )
-
-
-def experience_block(item, s):
-    meta_table = Table(
-        [[
-            Paragraph(f'{item["company"]} · {item["place"]}', s["company"]),
-            Paragraph(item["period"], s["period"]),
-        ]],
-        colWidths=[88 * mm, 32 * mm],
-        hAlign="LEFT",
-    )
-    meta_table.setStyle(
-        TableStyle(
-            [
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("ALIGN", (1, 0), (1, 0), "RIGHT"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 0),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 0),
                 ("TOPPADDING", (0, 0), (-1, -1), 0),
@@ -299,45 +232,51 @@ def experience_block(item, s):
             ]
         )
     )
-    return [
-        Paragraph(item["role"], s["role_line"]),
-        meta_table,
-        bullet_list(item["bullets"], s["bullet"]),
-        Spacer(1, 5),
-    ]
-
-
-def chip_table(items, style):
-    rows = [[Paragraph(item, style)] for item in items]
-    table = Table(rows, colWidths=[41 * mm], hAlign="LEFT")
-    table.setStyle(
-        TableStyle(
-            [
-                ("BACKGROUND", (0, 0), (-1, -1), BLUE_PALE),
-                ("BOX", (0, 0), (-1, -1), 0.5, LINE),
-                ("INNERGRID", (0, 0), (-1, -1), 0.5, WHITE),
-                ("TEXTCOLOR", (0, 0), (-1, -1), INK),
-                ("LEFTPADDING", (0, 0), (-1, -1), 6),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-                ("TOPPADDING", (0, 0), (-1, -1), 3),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
-            ]
-        )
-    )
     return table
 
 
-def footer(canvas, doc, data, style):
+def bullet_list(items, s):
+    return ListFlowable(
+        [ListItem(Paragraph(item, s["body"])) for item in items],
+        bulletType="bullet",
+        start="\u2022",
+        leftIndent=11,
+        bulletFontName="Helvetica",
+        bulletFontSize=9.8,
+        bulletColor=BLUE,
+    )
+
+
+def experience_block(item, s):
+    return KeepTogether(
+        [
+            title_row(item["role"], item["period"], s),
+            Paragraph(f'{item["company"]} · {item["place"]}', s["company"]),
+            bullet_list(item["bullets"], s),
+            Spacer(1, 7),
+        ]
+    )
+
+
+def link(url, label):
+    return f'<link href="{url}" color="#0F4FB4">{label}</link>'
+
+
+def project_text(project):
+    text = f'<b>{project["name"]}:</b> {project["text"]}'
+    if project["url"]:
+        text += " " + link(project["url"], project["url"].removeprefix("https://"))
+    return text
+
+
+def footer(canvas, doc, data):
     canvas.saveState()
     canvas.setStrokeColor(LINE)
     canvas.setLineWidth(0.6)
-    canvas.line(doc.leftMargin, 13 * mm, A4[0] - doc.rightMargin, 13 * mm)
-    footer_text = data["footer"]
-    canvas.setFont("Helvetica", 7)
+    canvas.line(MARGIN, 13 * mm, A4[0] - MARGIN, 13 * mm)
+    canvas.setFont("Helvetica", 8)
     canvas.setFillColor(MUTED)
-    canvas.drawString(doc.leftMargin, 8.5 * mm, footer_text)
-    page = "1 / 1"
-    canvas.drawString(A4[0] - doc.rightMargin - stringWidth(page, "Helvetica", 7), 8.5 * mm, page)
+    canvas.drawString(MARGIN, 8.5 * mm, data["footer"])
     canvas.restoreState()
 
 
@@ -351,91 +290,45 @@ def build_cv(language):
     doc = SimpleDocTemplate(
         str(output),
         pagesize=A4,
-        leftMargin=14 * mm,
-        rightMargin=14 * mm,
-        topMargin=13 * mm,
-        bottomMargin=18 * mm,
+        # The frame adds 6 pt of padding on each side.
+        leftMargin=MARGIN - 6,
+        rightMargin=MARGIN - 6,
+        topMargin=12 * mm,
+        bottomMargin=15 * mm,
         title=data["document_title"],
         author="Francisco Javier Terrones Díaz",
         subject=data["role"],
-        allowSplitting=0,
     )
 
-    contact = (
-        f'{data["location"]} &nbsp;·&nbsp; '
-        '<link href="mailto:f.terrones@outlook.com" color="#0F4FB4">f.terrones@outlook.com</link> &nbsp;·&nbsp; '
-        '<link href="https://www.linkedin.com/in/francisco-javier-terrones-diaz" color="#0F4FB4">LinkedIn</link> &nbsp;·&nbsp; '
-        '<link href="https://wa.me/523121111440" color="#0F4FB4">+52 312 111 1440</link>'
+    contact = " &nbsp;·&nbsp; ".join(
+        [
+            data["location"],
+            link("mailto:f.terrones@outlook.com", "f.terrones@outlook.com"),
+            link("https://wa.me/523121111440", "+52 312 111 1440"),
+            link("https://www.linkedin.com/in/francisco-javier-terrones-diaz", "LinkedIn"),
+            link("https://github.com/TerronesDiaz", "github.com/TerronesDiaz"),
+        ]
     )
 
-    header = Table(
-        [[
-            [
-                Paragraph("Francisco Javier Terrones Díaz", s["name"]),
-                Paragraph(data["role"], s["role"]),
-                Paragraph(contact, s["contact"]),
-            ],
-            Paragraph("FT", ParagraphStyle("Monogram", fontName="Helvetica-Bold", fontSize=19, leading=22, textColor=WHITE, alignment=1)),
-        ]],
-        colWidths=[158 * mm, 20 * mm],
-    )
-    header.setStyle(
-        TableStyle(
-            [
-                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("BACKGROUND", (1, 0), (1, 0), BLUE),
-                ("BOX", (1, 0), (1, 0), 0, BLUE),
-                ("LEFTPADDING", (0, 0), (0, 0), 0),
-                ("RIGHTPADDING", (0, 0), (0, 0), 5),
-                ("LEFTPADDING", (1, 0), (1, 0), 0),
-                ("RIGHTPADDING", (1, 0), (1, 0), 0),
-                ("TOPPADDING", (1, 0), (1, 0), 11),
-                ("BOTTOMPADDING", (1, 0), (1, 0), 11),
-            ]
-        )
-    )
-
-    left = [
-        section_title(data["summary_title"], s["section"]),
+    story = [
+        Paragraph("Francisco Javier Terrones Díaz", s["name"]),
+        Paragraph(data["role"], s["role"]),
+        Paragraph(contact, s["contact"]),
+        *section(data["summary_title"], s),
         Paragraph(data["summary"], s["body"]),
-        Spacer(1, 7),
-        section_title(data["experience_title"], s["section"]),
+        *section(data["experience_title"], s),
+        *[experience_block(item, s) for item in data["experience"]],
+        *section(data["projects_title"], s),
+        bullet_list([project_text(project) for project in data["projects"]], s),
+        *section(data["education_title"], s),
     ]
-    for item in data["experience"]:
-        left.extend(experience_block(item, s))
+    for degree, school, period in data["education"]:
+        story.append(title_row(f'{degree} <font name="Helvetica" color="#0F4FB4">· {school}</font>', period, s))
+    story.extend(section(data["abilities_title"], s))
+    for key in ("skills", "focus", "strengths"):
+        story.append(Paragraph(f'<b>{data[key + "_title"]}:</b> {", ".join(data[key])}', s["body"]))
 
-    right = [
-        section_title(data["education_title"], s["section"]),
-        Paragraph(data["education"], s["side"]),
-        Spacer(1, 8),
-        section_title(data["skills_title"], s["section"]),
-        chip_table(data["skills"], s["side"]),
-        Spacer(1, 8),
-        section_title(data["focus_title"], s["section"]),
-        bullet_list(data["focus"], s["side"], left=9),
-        Spacer(1, 6),
-        section_title(data["strengths_title"], s["section"]),
-        bullet_list(data["strengths"], s["side"], left=9),
-    ]
-
-    body = Table([[left, right]], colWidths=[128 * mm, 49 * mm], hAlign="LEFT")
-    body.setStyle(
-        TableStyle(
-            [
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (0, 0), 0),
-                ("RIGHTPADDING", (0, 0), (0, 0), 8),
-                ("LEFTPADDING", (1, 0), (1, 0), 8),
-                ("RIGHTPADDING", (1, 0), (1, 0), 0),
-                ("TOPPADDING", (0, 0), (-1, -1), 0),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-                ("LINEBEFORE", (1, 0), (1, 0), 0.7, LINE),
-            ]
-        )
-    )
-
-    story = [header, Spacer(1, 8), body]
-    doc.build(story, onFirstPage=lambda canvas, current_doc: footer(canvas, current_doc, data, s))
+    doc.build(story, onFirstPage=lambda canvas, current_doc: footer(canvas, current_doc, data))
 
     reader = PdfReader(str(output))
     if len(reader.pages) != 1:
