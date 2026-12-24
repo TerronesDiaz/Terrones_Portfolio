@@ -3,12 +3,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import type { PortfolioContent } from '../data/portfolio';
 import { structuredData } from '../data/structured-data';
-import '@fontsource/roboto/400.css';
-import '@fontsource/roboto/500.css';
-import '@fontsource/roboto/700.css';
+import '@fontsource-variable/onest/wght.css';
+import '@fontsource/caveat/700.css';
 import '@fontsource/sofia-sans-extra-condensed/800.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/global.css';
 
 interface Props {
@@ -24,12 +21,12 @@ const socialImage = new URL('/og.png', Astro.site);
 ---
 
 <!doctype html>
-<html lang={content.locale} data-theme="light" data-theme-preference="system">
+<html lang={content.locale} data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={content.meta.description} />
-    <meta name="theme-color" content="#071426" />
+    <meta name="theme-color" content="#14181f" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es-MX" href={new URL('/', Astro.site)} />
@@ -54,11 +51,8 @@ const socialImage = new URL('/og.png', Astro.site);
     <script is:inline>
       (() => {
         const stored = localStorage.getItem('portfolio-theme');
-        const preference = stored === 'light' || stored === 'dark' ? stored : 'system';
-        const dark = preference === 'dark' ||
-          (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        document.documentElement.dataset.themePreference = preference;
+        const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = stored === 'light' || stored === 'dark' ? stored : system;
       })();
     </script>
   </head>
@@ -75,26 +69,23 @@ const socialImage = new URL('/og.png', Astro.site);
       (() => {
         const root = document.documentElement;
         const media = matchMedia('(prefers-color-scheme: dark)');
-        const applyTheme = (preference) => {
-          const dark = preference === 'dark' || (preference === 'system' && media.matches);
-          root.dataset.theme = dark ? 'dark' : 'light';
-          root.dataset.themePreference = preference;
-          document.querySelectorAll('[data-theme-select]').forEach((select) => {
-            select.value = preference;
-          });
+        const button = document.querySelector('[data-theme-toggle]');
+        const show = (theme) => {
+          root.dataset.theme = theme;
+          button.setAttribute('aria-label', theme === 'dark' ? button.dataset.toLight : button.dataset.toDark);
         };
+        const systemTheme = () => (media.matches ? 'dark' : 'light');
 
-        document.querySelectorAll('[data-theme-select]').forEach((select) => {
-          select.value = root.dataset.themePreference || 'system';
-          select.addEventListener('change', (event) => {
-            const preference = event.currentTarget.value;
-            localStorage.setItem('portfolio-theme', preference);
-            applyTheme(preference);
-          });
+        show(root.dataset.theme);
+        button.addEventListener('click', () => {
+          const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          // Going back to the system's own theme means following it again.
+          if (theme === systemTheme()) localStorage.removeItem('portfolio-theme');
+          else localStorage.setItem('portfolio-theme', theme);
+          show(theme);
         });
-
         media.addEventListener('change', () => {
-          if ((root.dataset.themePreference || 'system') === 'system') applyTheme('system');
+          if (!localStorage.getItem('portfolio-theme')) show(systemTheme());
         });
       })();
     </script>

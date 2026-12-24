@@ -1,0 +1,54 @@
+---
+import type { PortfolioContent } from '../data/portfolio';
+import { bus, coins, drill, soda } from '../scripts/scenes/art.js';
+
+interface Props {
+  content: PortfolioContent;
+  id: string;
+  contactId: string;
+}
+
+const { content, id, contactId } = Astro.props;
+const { hero, projects } = content;
+
+// Part of each screenshot shown in its panel, and the object in front of it.
+const panels = {
+  sfm: { view: '380 96 1290 1100', art: drill, place: 'translate(-66 0)' },
+  tpos: { view: '15 60 620 690', art: soda, place: 'translate(-100 0)' },
+  bus: { view: '470 200 700 700', art: bus, place: 'translate(-8 0)' },
+  ba: { view: '1130 262 446 914', art: coins, place: 'translate(-70 -19)' },
+};
+---
+
+<section class="hero" id={id} aria-labelledby="hero-title">
+  <div class="hero-top">
+    <div>
+      <h1 id="hero-title">Francisco Terrones</h1>
+      <p class="lead">{hero.role}. {hero.description}</p>
+      <p class="actions">
+        <a class="button" href={content.cvPath} download>{hero.cvCta}</a>
+        <a class="button button-alt" href={`#${contactId}`}>{hero.contactCta}</a>
+      </p>
+    </div>
+    <dl class="summary">
+      {hero.summary.map((item) => (
+        <div>
+          <dt>{item.label}</dt>
+          <dd>{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <nav class="panels" aria-label={content.projectsSection.title}>
+    {projects.map(({ key, title, panel }) => (
+      <a class={`p-${key}`} href={`#${key}`}>
+        <span><b>{title}</b>{' '}{panel}</span>
+        <svg class="panel-screen" viewBox={panels[key].view} preserveAspectRatio="xMinYMin slice" aria-hidden="true"><use href={`#img-${key}`} /></svg>
+        <svg class="panel-object" viewBox="-130 -140 260 142" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+          <g transform={panels[key].place} data-hero-bus={key === 'bus' ? '' : undefined} set:html={panels[key].art} />
+        </svg>
+      </a>
+    ))}
+  </nav>
+</section>

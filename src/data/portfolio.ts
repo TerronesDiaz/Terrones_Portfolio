@@ -10,11 +10,17 @@ export interface ExperienceEntry {
 }
 
 export interface ProjectEntry {
+  /** Names the project's scene, colors and anchor. */
+  key: 'sfm' | 'tpos' | 'bus' | 'ba';
   title: string;
+  /** One line for its panel on the cover. */
+  panel: string;
+  /** Text next to the animation. The full description is for llms.txt and JSON-LD. */
+  scene: { intro?: string; figure?: { count: number; value: string; text: string } };
   description: string;
   image: string;
   imageAlt: string;
-  /** Omit for private projects: the card then shows no link. */
+  /** Omit for private projects: no link is shown then. */
   href?: string;
   linkLabel?: string;
   /** How things worked before it. */
@@ -55,49 +61,26 @@ export const portfolioContent = {
         { href: '#contacto', label: 'Contacto' },
       ],
       themeLabel: 'Tema visual',
-      themes: { system: 'Sistema', light: 'Claro', dark: 'Oscuro' },
+      themes: { light: 'Cambiar a modo claro', dark: 'Cambiar a modo oscuro' },
       languageLabel: 'Cambiar a inglés',
       languageShort: 'EN',
     },
     hero: {
-      firstName: 'Francisco',
-      lastName: 'Terrones',
       role: 'Ingeniero de software en Colima, México',
-      description:
-        'Desarrollo puntos de venta, integraciones con SAP Business One y herramientas internas que la gente usa todos los días en su trabajo.',
-      stack: 'C# / .NET, TypeScript, Node.js, React, Svelte y SQL Server',
+      description: 'Desarrollo puntos de venta, integraciones con SAP Business One y herramientas internas.',
+      summary: [
+        { label: 'Trabajo actual', value: 'Surtidora de Ferretería y Materiales SFM, desde julio de 2024. Inicié su punto de venta multisucursal, personalizado para ellos, con más de 1,700 ventas por día hábil. También creé su portal de acceso único, que usan más de 460 personas.' },
+        { label: 'Más experiencia', value: 'Desarrollador independiente desde 2022. En 2023, desarrollador web en Puerto Inteligente Seguro.' },
+        { label: 'Formación', value: 'Ingeniería de Software y maestría en Tecnologías de Internet, en curso. Universidad de Colima.' },
+        { label: 'Tecnologías', value: 'C# / .NET, SQL Server, TypeScript, Node.js, React, Svelte y SAP Business One.' },
+      ],
+      status: 'Disponible para nuevos retos',
       cvCta: 'Descargar CV',
       contactCta: 'Contactarme',
-      ticket: {
-        label: 'Resumen de resultados en forma de ticket',
-        portraitAlt: 'Retrato de Francisco Terrones impreso en papel térmico',
-        groups: [
-          {
-            name: 'Surtidora de Ferretería SFM',
-            detail: 'Julio 2024 - Hoy',
-            items: [
-              { label: 'Ventas por día hábil', value: '+1,700' },
-              { label: 'Sucursales', value: '5' },
-              { label: 'Usuarios del portal único', value: '+460' },
-              { label: 'Módulos en el portal', value: '27' },
-            ],
-          },
-          {
-            name: 'Terrones POS',
-            detail: 'Producto propio para abarrotes',
-            items: [
-              { label: 'Ventas diarias, promedio', value: '~170' },
-              { label: 'Sucursales', value: '2' },
-            ],
-          },
-        ],
-        status: 'Disponible para nuevos retos',
-      },
     },
+    motion: { play: 'Ver animaciones', pause: 'Pausar', minutes: 'min', arrived: 'Llegó' },
     experienceSection: {
       title: 'Experiencia',
-      description:
-        'Trabajo cerca de las personas que usan el sistema para convertir necesidades reales en herramientas claras, rápidas y sostenibles.',
     },
     experiences: [
       {
@@ -106,13 +89,14 @@ export const portfolioContent = {
         location: 'Colima, México',
         period: 'Julio 2024 - Hoy',
         facts: [
+          { label: 'Ventas por día hábil', value: '+1,700' },
           { label: 'Usuarios del portal único', value: '+460' },
           { label: 'Módulos internos', value: '27' },
           { label: 'Sistemas con el mismo acceso', value: '+10' },
         ],
         bullets: [
+          'Inicié el punto de venta multisucursal, personalizado para la empresa e integrado con SAP Business One, y sigo contribuyendo en él.',
           'Creé el portal de acceso único (SSO) y participé en la creación de sus módulos junto con otros desarrolladores.',
-          'Inicié el punto de venta multisucursal, integrado con SAP Business One, y sigo contribuyendo en él.',
           'Implementé despliegues sin interrupción, con reversión a la versión anterior.',
         ],
       },
@@ -139,12 +123,19 @@ export const portfolioContent = {
     ] satisfies ExperienceEntry[],
     projectsSection: {
       title: 'Proyectos',
-      description:
-        'Una muestra de plataformas empresariales, experiencias web e integraciones desarrolladas con objetivos concretos.',
     },
     projects: [
       {
+        key: 'sfm',
         title: 'Punto de venta multisucursal',
+        panel: '+1,700 ventas por día hábil en 5 sucursales',
+        scene: {
+          figure: {
+            count: 1700,
+            value: '+1,700',
+            text: 'ventas por día hábil en 5 sucursales de una ferretera. Antes se vendía directo en SAP Business One, sin punto de venta.',
+          },
+        },
         problem: 'Antes se atendía el mostrador directamente en SAP Business One, el ERP de la empresa, sin un punto de venta. Vender así era lento, costoso y difícil.',
         description:
           'Ahora la ferretera vende solo en su punto de venta, que cubre cotizaciones, surtido y cobro, integrado con SAP Business One y factura electrónica CFDI.',
@@ -160,7 +151,13 @@ export const portfolioContent = {
         tags: ['TypeScript', 'Node.js', '.NET', 'SQL Server', 'SAP Business One'],
       },
       {
+        key: 'tpos',
         title: 'Terrones POS',
+        panel: '~170 ventas diarias en 2 sucursales de abarrotes',
+        scene: {
+          intro: 'Para tiendas de abarrotes que llevaban sus ventas a mano, en comandas o en Excel.',
+          figure: { count: 170, value: '~170', text: 'ventas diarias en promedio, en 2 sucursales.' },
+        },
         problem: 'Muchas tiendas de abarrotes todavía llevan sus ventas a mano, en comandas o en Excel.',
         description:
           'Terrones POS reúne ventas, inventario y operación diaria en un solo sistema.',
@@ -173,7 +170,12 @@ export const portfolioContent = {
         tags: ['PHP', 'Rust (nueva versión, en desarrollo)'],
       },
       {
+        key: 'bus',
         title: 'OpenBus',
+        panel: 'Camiones de Colima en vivo',
+        scene: {
+          intro: 'Los camiones de Colima y Villa de Álvarez en vivo: dónde vienen y en cuántos minutos llegan a tu parada.',
+        },
         description:
           'Mapa en vivo del transporte público de Colima y Villa de Álvarez, con minutos de llegada por parada y avisos cuando se acerca el camión.',
         image: '/media/img/OpenBus.webp',
@@ -183,11 +185,16 @@ export const portfolioContent = {
         tags: ['React', 'Vite', 'Leaflet', 'PWA'],
       },
       {
+        key: 'ba',
         title: 'Budget Agent',
+        panel: 'Finanzas personales con asistente de IA',
+        scene: {
+          intro: 'Finanzas personales en web y Android. Le cuentas un gasto a su asistente de IA, te muestra cómo quedaría y lo registra solo si lo confirmas.',
+        },
         description:
-          'App de finanzas personales para web y Android: cuentas, presupuestos y pagos próximos, con un asistente de IA que registra movimientos al conversar.',
-        image: '/media/img/BudgetAgent.webp',
-        imageAlt: 'Budget Agent con datos de ejemplo: resumen de cuentas en escritorio y chat con el asistente de IA en el celular',
+          'App de finanzas personales para web y Android: cuentas, presupuestos y pagos próximos, con un asistente de IA que propone cada movimiento al conversar y lo registra solo si lo confirmas.',
+        image: '/media/img/BudgetAgentConfirm.webp',
+        imageAlt: 'Budget Agent con datos de ejemplo: resumen de cuentas en escritorio y, en el celular, el asistente de IA que pide confirmar un gasto antes de registrarlo',
         tags: ['Flutter', '.NET', 'IA'],
       },
     ] satisfies ProjectEntry[],
@@ -195,7 +202,7 @@ export const portfolioContent = {
       title: 'Sobre mí',
       paragraphs: [
         'Me especializo en entender cómo trabaja una organización y convertir ese conocimiento en sistemas confiables.',
-        'He desarrollado soluciones web, móviles y de escritorio, integraciones empresariales y herramientas para la operación diaria. Me interesa simplificar procesos, mejorar el rendimiento y dejar sistemas fáciles de mantener.',
+        'Me interesa simplificar procesos, mejorar el rendimiento y dejar sistemas fáciles de mantener.',
       ],
       imageAlt: 'Francisco Terrones sonriendo en un parque',
       educationLabel: 'Formación',
@@ -207,8 +214,8 @@ export const portfolioContent = {
       skills: ['C# / .NET', 'SQL Server', 'TypeScript', 'Node.js', 'React', 'Svelte', 'SAP Business One'],
     },
     contact: {
-      title: 'Contacto',
-      description: '¿Buscas un ingeniero de software para tu equipo? Escríbeme y platicamos.',
+      title: '¿Qué sistema te hace falta?',
+      description: 'También estoy disponible para sumarme a tu equipo. Escríbeme y platicamos.',
       emailLabel: 'Correo',
     },
     footer: 'Diseñado y desarrollado en Colima, México.',
@@ -236,49 +243,26 @@ export const portfolioContent = {
         { href: '#contact', label: 'Contact' },
       ],
       themeLabel: 'Visual theme',
-      themes: { system: 'System', light: 'Light', dark: 'Dark' },
+      themes: { light: 'Switch to light mode', dark: 'Switch to dark mode' },
       languageLabel: 'Switch to Spanish',
       languageShort: 'ES',
     },
     hero: {
-      firstName: 'Francisco',
-      lastName: 'Terrones',
       role: 'Software engineer in Colima, Mexico',
-      description:
-        'I build points of sale, SAP Business One integrations and internal tools that people rely on every day at work.',
-      stack: 'C# / .NET, TypeScript, Node.js, React, Svelte and SQL Server',
+      description: 'I build points of sale, SAP Business One integrations and internal tools.',
+      summary: [
+        { label: 'Current job', value: 'Surtidora de Ferretería y Materiales SFM, since July 2024. I started its multi-branch point of sale, customized for them, with more than 1,700 sales per business day. I also created its single sign-on portal, used by more than 460 people.' },
+        { label: 'More experience', value: 'Independent developer since 2022. In 2023, web developer at Puerto Inteligente Seguro.' },
+        { label: 'Education', value: 'B.S. in Software Engineering and a master’s in Internet Technologies, in progress. University of Colima.' },
+        { label: 'Technologies', value: 'C# / .NET, SQL Server, TypeScript, Node.js, React, Svelte and SAP Business One.' },
+      ],
+      status: 'Open to new opportunities',
       cvCta: 'Download résumé',
       contactCta: 'Contact me',
-      ticket: {
-        label: 'Summary of results as a sales receipt',
-        portraitAlt: 'Portrait of Francisco Terrones printed on thermal paper',
-        groups: [
-          {
-            name: 'Surtidora de Ferretería SFM',
-            detail: 'July 2024 - Present',
-            items: [
-              { label: 'Sales per business day', value: '1,700+' },
-              { label: 'Branches', value: '5' },
-              { label: 'Single sign-on users', value: '460+' },
-              { label: 'Modules in the portal', value: '27' },
-            ],
-          },
-          {
-            name: 'Terrones POS',
-            detail: 'My own product for grocery stores',
-            items: [
-              { label: 'Daily sales, average', value: '~170' },
-              { label: 'Branches', value: '2' },
-            ],
-          },
-        ],
-        status: 'Open to new opportunities',
-      },
     },
+    motion: { play: 'Play animations', pause: 'Pause', minutes: 'min', arrived: 'Arrived' },
     experienceSection: {
       title: 'Experience',
-      description:
-        'I work closely with the people using each system to turn real needs into clear, fast and sustainable tools.',
     },
     experiences: [
       {
@@ -287,13 +271,14 @@ export const portfolioContent = {
         location: 'Colima, Mexico',
         period: 'July 2024 - Present',
         facts: [
+          { label: 'Sales per business day', value: '1,700+' },
           { label: 'Single sign-on users', value: '460+' },
           { label: 'Internal modules', value: '27' },
           { label: 'Systems sharing one login', value: '10+' },
         ],
         bullets: [
+          'Started the multi-branch point of sale, customized for the company and integrated with SAP Business One, and continue to contribute to it.',
           'Created the single sign-on (SSO) portal and contributed to building its modules alongside other developers.',
-          'Started the multi-branch point of sale, integrated with SAP Business One, and continue to contribute to it.',
           'Implemented zero-downtime deployments with rollback to the previous version.',
         ],
       },
@@ -320,12 +305,19 @@ export const portfolioContent = {
     ] satisfies ExperienceEntry[],
     projectsSection: {
       title: 'Projects',
-      description:
-        'A selection of business platforms, web experiences and integrations developed around clear outcomes.',
     },
     projects: [
       {
+        key: 'sfm',
         title: 'Multi-branch point of sale',
+        panel: '1,700+ sales per business day across 5 branches',
+        scene: {
+          figure: {
+            count: 1700,
+            value: '1,700+',
+            text: 'sales per business day across 5 branches of a hardware retailer. Sales used to be entered directly in SAP Business One, with no point of sale.',
+          },
+        },
         problem: 'Counter sales used to be entered directly in SAP Business One, the company’s ERP, with no point of sale. Selling that way was slow, costly and difficult.',
         description:
           'The hardware retailer now sells only through its point of sale, which covers quotes, order picking and checkout, integrated with SAP Business One and CFDI electronic invoicing (Mexico).',
@@ -341,7 +333,13 @@ export const portfolioContent = {
         tags: ['TypeScript', 'Node.js', '.NET', 'SQL Server', 'SAP Business One'],
       },
       {
+        key: 'tpos',
         title: 'Terrones POS',
+        panel: '~170 daily sales in 2 grocery store branches',
+        scene: {
+          intro: 'For small grocery stores that tracked their sales by hand, on paper slips or in Excel.',
+          figure: { count: 170, value: '~170', text: 'sales a day on average, across 2 branches.' },
+        },
         problem: 'Many small grocery stores still track their sales by hand, on paper slips or in Excel.',
         description:
           'Terrones POS brings sales, inventory and daily operations into a single system.',
@@ -354,7 +352,12 @@ export const portfolioContent = {
         tags: ['PHP', 'Rust (new version, in development)'],
       },
       {
+        key: 'bus',
         title: 'OpenBus',
+        panel: 'Live buses in Colima, Mexico',
+        scene: {
+          intro: 'Live buses in Colima and Villa de Álvarez, Mexico: where they are and how many minutes until they reach your stop.',
+        },
         description:
           'Live public transit map for Colima and Villa de Álvarez, Mexico, with arrival times per stop and alerts when the bus is approaching.',
         image: '/media/img/OpenBus.webp',
@@ -364,11 +367,16 @@ export const portfolioContent = {
         tags: ['React', 'Vite', 'Leaflet', 'PWA'],
       },
       {
+        key: 'ba',
         title: 'Budget Agent',
+        panel: 'Personal finance with an AI assistant',
+        scene: {
+          intro: 'Personal finance for web and Android. Tell its AI assistant about an expense: it shows you the entry and saves it only if you confirm.',
+        },
         description:
-          'A personal finance app for web and Android: accounts, budgets and upcoming payments, with an AI assistant that logs transactions as you chat.',
-        image: '/media/img/BudgetAgent.webp',
-        imageAlt: 'Budget Agent with sample data: account summary on desktop and chat with the AI assistant on a phone',
+          'A personal finance app for web and Android: accounts, budgets and upcoming payments, with an AI assistant that drafts each transaction as you chat and saves it only if you confirm.',
+        image: '/media/img/BudgetAgentConfirm.webp',
+        imageAlt: 'Budget Agent with sample data: account summary on desktop and, on a phone, the AI assistant asking to confirm an expense before saving it',
         tags: ['Flutter', '.NET', 'AI'],
       },
     ] satisfies ProjectEntry[],
@@ -376,7 +384,7 @@ export const portfolioContent = {
       title: 'About me',
       paragraphs: [
         'I specialize in understanding how an organization works and turning that knowledge into reliable systems.',
-        'I have built web, mobile and desktop solutions, business integrations and tools for daily operations. I care about simplifying processes, improving performance and leaving systems that are easy to maintain.',
+        'I care about simplifying processes, improving performance and leaving systems that are easy to maintain.',
       ],
       imageAlt: 'Francisco Terrones smiling in a park',
       educationLabel: 'Education',
@@ -388,8 +396,8 @@ export const portfolioContent = {
       skills: ['C# / .NET', 'SQL Server', 'TypeScript', 'Node.js', 'React', 'Svelte', 'SAP Business One'],
     },
     contact: {
-      title: 'Contact',
-      description: 'Looking for a software engineer for your team? Write to me and let’s talk.',
+      title: 'What system do you need?',
+      description: 'I am also available to join your team. Write to me and let’s talk.',
       emailLabel: 'Email',
     },
     footer: 'Designed and built in Colima, Mexico.',
