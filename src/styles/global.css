@@ -570,7 +570,7 @@ img {
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
@@ -821,19 +821,6 @@ img {
     margin: 0;
   }
 
-  .project-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .project-card:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .project-card:first-child {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-  }
-
   .about-image {
     width: min(100%, 18rem);
   }
@@ -1001,11 +988,6 @@ img {
   .project-grid {
     display: grid;
     grid-template-columns: 1fr;
-  }
-
-  .project-card:first-child {
-    display: flex;
-    grid-column: auto;
   }
 
   .project-content {
