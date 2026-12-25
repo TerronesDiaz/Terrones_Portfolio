@@ -133,12 +133,12 @@ export const portfolioContent = {
           figure: {
             count: 1700,
             value: '+1,700',
-            text: 'ventas por día hábil en 5 sucursales de una ferretera. Antes se vendía directo en SAP Business One, sin punto de venta.',
+            text: 'ventas por día hábil en las 5 sucursales de Surtidora de Ferretería SFM. Antes se vendía directo en SAP Business One, sin punto de venta.',
           },
         },
         problem: 'Antes se atendía el mostrador directamente en SAP Business One, el ERP de la empresa, sin un punto de venta. Vender así era lento, costoso y difícil.',
         description:
-          'Ahora la ferretera vende solo en su punto de venta, que cubre cotizaciones, surtido y cobro, integrado con SAP Business One y factura electrónica CFDI.',
+          'Ahora Surtidora de Ferretería SFM vende solo en su punto de venta, que cubre cotizaciones, surtido y cobro, integrado con SAP Business One y factura electrónica CFDI.',
         image: '/media/img/PosMultisucursalDemo.webp',
         imageAlt: 'Pantalla de ventas del punto de venta multisucursal con datos de ejemplo',
         role: 'Lo desarrollo desde marzo de 2025.',
@@ -315,12 +315,12 @@ export const portfolioContent = {
           figure: {
             count: 1700,
             value: '1,700+',
-            text: 'sales per business day across 5 branches of a hardware retailer. Sales used to be entered directly in SAP Business One, with no point of sale.',
+            text: 'sales per business day across the 5 branches of Surtidora de Ferretería SFM, a hardware retailer. Sales used to be entered directly in SAP Business One, with no point of sale.',
           },
         },
         problem: 'Counter sales used to be entered directly in SAP Business One, the company’s ERP, with no point of sale. Selling that way was slow, costly and difficult.',
         description:
-          'The hardware retailer now sells only through its point of sale, which covers quotes, order picking and checkout, integrated with SAP Business One and CFDI electronic invoicing (Mexico).',
+          'Surtidora de Ferretería SFM, a hardware retailer, now sells only through its point of sale, which covers quotes, order picking and checkout, integrated with SAP Business One and CFDI electronic invoicing (Mexico).',
         image: '/media/img/PosMultisucursalDemo.webp',
         imageAlt: 'Multi-branch point of sale screen with sample data',
         role: 'I have been developing it since March 2025.',

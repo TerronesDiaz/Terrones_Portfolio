@@ -394,11 +394,17 @@ h2 {
   .panels b { font-size: 1.12rem; }
   .panel-object { height: 84px; }
 
-  .copy, .p-bus .copy { top: 5vh; right: 5vw; width: auto; }
+  /* The scene grows with its text, so the text never meets the device. */
+  .scene { height: auto; }
+  .stage { display: flex; flex-direction: column; height: auto; min-height: max(620px, 100svh); }
+  .copy, .p-bus .copy { position: relative; top: auto; left: auto; width: auto; margin: 5vh 5vw 28px; }
+  .p-bus .copy { margin: calc(5vh - 16px) calc(5vw - 16px) 28px; padding: 16px; }
+  /* Room for the notes that float above the screen. */
+  .p-tpos .copy { margin-bottom: 18vw; }
   .copy h3 { font-size: min(11vw, 7vh); }
   .copy p { margin-top: 1.2vh; }
   .copy .figure { margin-top: 1.2vh; font-size: min(15vw, 9vh); }
-  .device { top: auto; right: 4vw; bottom: var(--bottom, 24vh); width: 92vw; }
+  .device { position: relative; top: auto; right: auto; width: 92vw; margin: auto auto var(--bottom, 24vh); }
   .act { width: 100vw; height: 30vh; }
   .rain { height: 100%; }
 
