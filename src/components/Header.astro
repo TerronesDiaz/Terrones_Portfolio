@@ -11,24 +11,22 @@ const { content, alternate } = Astro.props;
 
 <header class="site-header" data-site-header>
   <nav class="nav-shell" aria-label={content.nav.label}>
-    <a class="brand" href={content.path} aria-label="FT — Francisco Terrones">
-      <span class="brand-mark" aria-hidden="true">FT</span>
-      <span class="brand-name">Francisco Terrones</span>
-    </a>
+    <a class="brand" href={content.path}>terrones.dev</a>
 
     <div class="desktop-nav">
       {content.nav.links.map((link) => <a href={link.href}>{link.label}</a>)}
     </div>
 
     <div class="nav-actions">
-      <label class="theme-control header-theme-control">
-        <span class="sr-only">{content.nav.themeLabel}</span>
-        <select data-theme-select aria-label={content.nav.themeLabel}>
-          <option value="system">{content.nav.themes.system}</option>
-          <option value="light">{content.nav.themes.light}</option>
-          <option value="dark">{content.nav.themes.dark}</option>
-        </select>
-      </label>
+      <button class="theme-toggle" type="button" aria-label={content.nav.themeLabel} data-theme-toggle data-to-dark={content.nav.themes.dark} data-to-light={content.nav.themes.light}>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+          <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
+          <g class="sun">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+        </svg>
+      </button>
 
       <a class="language-switch" href={alternate} lang={content.locale === 'es' ? 'en' : 'es'} aria-label={`${content.nav.languageShort} — ${content.nav.languageLabel}`}>
         {content.nav.languageShort}
@@ -51,14 +49,6 @@ const { content, alternate } = Astro.props;
 
   <div class="mobile-nav" id="mobile-navigation" hidden data-mobile-nav>
     {content.nav.links.map((link) => <a href={link.href}>{link.label}</a>)}
-    <label class="mobile-theme-control">
-      <span>{content.nav.themeLabel}</span>
-      <select data-theme-select aria-label={content.nav.themeLabel}>
-        <option value="system">{content.nav.themes.system}</option>
-        <option value="light">{content.nav.themes.light}</option>
-        <option value="dark">{content.nav.themes.dark}</option>
-      </select>
-    </label>
   </div>
 </header>
 

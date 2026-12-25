@@ -1,0 +1,42 @@
+---
+import type { PortfolioContent, ProjectEntry } from '../data/portfolio';
+
+interface Props {
+  project: ProjectEntry;
+  motion: PortfolioContent['motion'];
+}
+
+const { project, motion } = Astro.props;
+const { key, scene } = project;
+const view = { sfm: '0 0 2000 1250', tpos: '0 0 1500 753', bus: '0 0 1280 960', ba: '0 0 1600 1200' }[key];
+---
+
+<article class={`scene p-${key}`} id={key} data-scene={key} data-minutes={motion.minutes} data-arrived={motion.arrived}>
+  <div class="stage">
+    {key === 'bus' && <svg class="map" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" />}
+    {key === 'ba' && <svg class="act rain" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" />}
+
+    <div class="copy">
+      <h3>{project.title}</h3>
+      {scene.intro && <p>{scene.intro}</p>}
+      {scene.figure && (
+        <>
+          <p class="figure" data-count={scene.figure.count}>{scene.figure.value}</p>
+          <p>{scene.figure.text}</p>
+        </>
+      )}
+      {project.role && <p>{project.role}</p>}
+      <p class="tech">{project.tags.join(', ')}</p>
+      {project.href && <p><a href={project.href} target="_blank" rel="noopener noreferrer">{project.linkLabel}</a></p>}
+    </div>
+
+    <div class="device">
+      {key === 'tpos' && <svg class="base" viewBox="0 0 1000 300" aria-hidden="true" />}
+      <svg class="screen" viewBox={view} role="img" aria-label={project.imageAlt}><g class="cam"><use href={`#img-${key}`} /></g></svg>
+      {key === 'tpos' && <svg class="over" viewBox={view} aria-hidden="true" />}
+    </div>
+
+    {key === 'sfm' && <svg class="act" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax meet" aria-hidden="true" />}
+    {key === 'sfm' && <svg class="act front" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax meet" aria-hidden="true" />}
+  </div>
+</article>

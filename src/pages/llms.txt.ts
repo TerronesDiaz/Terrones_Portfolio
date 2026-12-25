@@ -12,7 +12,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     `> ${c.hero.role}. ${c.hero.description}`,
     '',
-    `Technologies: ${c.hero.stack}. ${c.hero.ticket.status}.`,
+    `Technologies: ${c.about.skills.join(', ')}. ${c.hero.status}.`,
     '',
     '## Experience',
     ...c.experiences.flatMap((job) => [
