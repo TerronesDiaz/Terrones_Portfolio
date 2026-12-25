@@ -69,7 +69,7 @@ export const portfolioContent = {
       role: 'Ingeniero de software en Colima, México',
       description: 'Desarrollo puntos de venta, integraciones con SAP Business One y herramientas internas.',
       summary: [
-        { label: 'Trabajo actual', value: 'Surtidora de Ferretería y Materiales SFM, desde julio de 2024. Inicié su punto de venta multisucursal, personalizado para ellos, con más de 1,700 ventas por día hábil. También creé su portal de acceso único, que usan más de 460 personas.' },
+        { label: 'Trabajo actual', value: 'Surtidora de Ferretería y Materiales SFM, desde julio de 2024. Desarrollé su punto de venta multisucursal, personalizado para ellos, con más de 1,700 ventas por día hábil. También creé su portal de acceso único, que usan más de 460 personas, entre otros módulos.' },
         { label: 'Más experiencia', value: 'Desarrollador independiente desde 2022. En 2023, desarrollador web en Puerto Inteligente Seguro.' },
         { label: 'Formación', value: 'Ingeniería de Software y maestría en Tecnologías de Internet, en curso. Universidad de Colima.' },
         { label: 'Tecnologías', value: 'C# / .NET, SQL Server, TypeScript, Node.js, React, Svelte y SAP Business One.' },
@@ -95,7 +95,7 @@ export const portfolioContent = {
           { label: 'Sistemas con el mismo acceso', value: '+10' },
         ],
         bullets: [
-          'Inicié el punto de venta multisucursal, personalizado para la empresa e integrado con SAP Business One, y sigo contribuyendo en él.',
+          'Desarrollé el punto de venta multisucursal, personalizado para la empresa e integrado con SAP Business One, y sigo contribuyendo en él.',
           'Creé el portal de acceso único (SSO) y participé en la creación de sus módulos junto con otros desarrolladores.',
           'Implementé despliegues sin interrupción, con reversión a la versión anterior.',
         ],
@@ -141,7 +141,7 @@ export const portfolioContent = {
           'Ahora la ferretera vende solo en su punto de venta, que cubre cotizaciones, surtido y cobro, integrado con SAP Business One y factura electrónica CFDI.',
         image: '/media/img/PosMultisucursalDemo.webp',
         imageAlt: 'Pantalla de ventas del punto de venta multisucursal con datos de ejemplo',
-        role: 'Inicié el proyecto en marzo de 2025 y sigo contribuyendo en él.',
+        role: 'Lo desarrollo desde marzo de 2025.',
         facts: [
           { label: 'Ventas por día hábil', value: '+1,700' },
           { label: 'Ventas en un mes', value: '+38,000' },
@@ -251,7 +251,7 @@ export const portfolioContent = {
       role: 'Software engineer in Colima, Mexico',
       description: 'I build points of sale, SAP Business One integrations and internal tools.',
       summary: [
-        { label: 'Current job', value: 'Surtidora de Ferretería y Materiales SFM, since July 2024. I started its multi-branch point of sale, customized for them, with more than 1,700 sales per business day. I also created its single sign-on portal, used by more than 460 people.' },
+        { label: 'Current job', value: 'Surtidora de Ferretería y Materiales SFM, since July 2024. I developed its multi-branch point of sale, customized for them, with more than 1,700 sales per business day. I also created its single sign-on portal, used by more than 460 people, among other modules.' },
         { label: 'More experience', value: 'Independent developer since 2022. In 2023, web developer at Puerto Inteligente Seguro.' },
         { label: 'Education', value: 'B.S. in Software Engineering and a master’s in Internet Technologies, in progress. University of Colima.' },
         { label: 'Technologies', value: 'C# / .NET, SQL Server, TypeScript, Node.js, React, Svelte and SAP Business One.' },
@@ -277,7 +277,7 @@ export const portfolioContent = {
           { label: 'Systems sharing one login', value: '10+' },
         ],
         bullets: [
-          'Started the multi-branch point of sale, customized for the company and integrated with SAP Business One, and continue to contribute to it.',
+          'Developed the multi-branch point of sale, customized for the company and integrated with SAP Business One, and continue to contribute to it.',
           'Created the single sign-on (SSO) portal and contributed to building its modules alongside other developers.',
           'Implemented zero-downtime deployments with rollback to the previous version.',
         ],
@@ -323,7 +323,7 @@ export const portfolioContent = {
           'The hardware retailer now sells only through its point of sale, which covers quotes, order picking and checkout, integrated with SAP Business One and CFDI electronic invoicing (Mexico).',
         image: '/media/img/PosMultisucursalDemo.webp',
         imageAlt: 'Multi-branch point of sale screen with sample data',
-        role: 'I started the project in March 2025 and continue to contribute to it.',
+        role: 'I have been developing it since March 2025.',
         facts: [
           { label: 'Sales per business day', value: '1,700+' },
           { label: 'Sales in a month', value: '38,000+' },

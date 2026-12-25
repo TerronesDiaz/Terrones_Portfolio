@@ -56,7 +56,7 @@ CVS = {
                 "place": "Colima, México",
                 "period": "Julio 2024 - Hoy",
                 "bullets": [
-                    "<b>Punto de venta multisucursal (marzo 2025 - hoy):</b> inicié el proyecto y sigo contribuyendo en él. Opera en 5 sucursales y procesa más de 1,700 ventas por día hábil (más de 38,000 en un mes).",
+                    "<b>Punto de venta multisucursal (marzo 2025 - hoy):</b> lo desarrollé, personalizado para la empresa. Opera en 5 sucursales y procesa más de 1,700 ventas por día hábil (más de 38,000 en un mes).",
                     "El sistema responde en menos de 1 segundo al registrar y cobrar en 9 de cada 10 casos.",
                     "Se integra con SAP Business One, cuenta con facturación electrónica CFDI y está desarrollado con TypeScript, Node.js, .NET y SQL Server.",
                     "<b>Plataforma de acceso único (SSO):</b> creé el portal que da un solo acceso a 27 módulos internos a más de 460 usuarios en 5 sucursales (ventas, almacén, embarques, RR. HH.).",
@@ -137,7 +137,7 @@ CVS = {
                 "place": "Colima, Mexico",
                 "period": "July 2024 - Present",
                 "bullets": [
-                    "<b>Multi-branch point of sale (March 2025 - Present):</b> started the project and continue to contribute to it. It runs in 5 branches and processes over 1,700 sales per business day (over 38,000 in a month).",
+                    "<b>Multi-branch point of sale (March 2025 - Present):</b> developed it, customized for the company. It runs in 5 branches and processes over 1,700 sales per business day (over 38,000 in a month).",
                     "The system responds in under 1 second when ringing up and taking payment in 9 out of 10 cases.",
                     "It integrates with SAP Business One, supports CFDI electronic invoicing (Mexico) and is built with TypeScript, Node.js, .NET and SQL Server.",
                     "<b>Single sign-on (SSO) platform:</b> created the portal that gives over 460 users in 5 branches one login for 27 internal modules (sales, warehouse, shipping, HR).",
